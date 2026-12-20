@@ -11,6 +11,7 @@ import { getPostSourcesService } from '@/core/logic/posts/services/index'
 import SiteLayout from '@/pages/_layouts/SiteLayout/index.astro'
 import type { Props } from '@/pages/posts/_types'
 import GameOfLifeDemos from '@/ui/assets/posts/el-juego-de-la-vida/index.astro'
+import SurvivalDemo from '@/ui/assets/posts/le-dimos-hambre-a-un-array/index.astro'
 import { site } from '@/ui/config/site'
 import Post from '@/ui/pages/Post/index.astro'
 import { getPostPath } from '@/ui/routes/getPostPath'
@@ -53,4 +54,5 @@ const { Content } = await render(source)
     <Content />
   </Post>
   {source.id === 'el-juego-de-la-vida' && <GameOfLifeDemos />}
+  {source.id === 'le-dimos-hambre-a-un-array' && <SurvivalDemo />}
 </SiteLayout>
