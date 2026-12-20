@@ -1,0 +1,106 @@
+---
+import { ACTIONS, DEFAULT_CONFIG } from '@/ui/assets/posts/le-dimos-hambre-a-un-array/engine/constants'
+import stylesheet from '@/ui/assets/posts/le-dimos-hambre-a-un-array/styles.css?url'
+
+const { maxEnergy, initialEnergy } = DEFAULT_CONFIG
+const directionOrder = [0, 2, 3, 1]
+---
+
+<template id="survival-world-template">
+  <link rel="stylesheet" href={stylesheet} />
+  <section class="survival-demo" aria-labelledby="survival-title">
+    <div>
+      <strong class="survival-demo__title" id="survival-title" data-title></strong>
+      <p class="survival-demo__hint" data-description></p>
+    </div>
+    <div class="survival-demo__controls">
+      <form class="survival-demo__controls" data-reset>
+        <label class="survival-demo__field" data-stages="map full">
+          Semilla del mundo
+          <input
+            class="survival-demo__input"
+            data-seed
+            type="number"
+            min="0"
+            max="4294967295"
+            step="1"
+            value="101"
+            required
+          />
+        </label>
+        <button class="survival-demo__button" type="submit">Reiniciar</button>
+      </form>
+      <div
+        class="survival-demo__controls survival-demo__directions"
+        data-stages="step sensors"
+        role="group"
+        aria-label="Dirección del movimiento"
+      >
+        {directionOrder.map((action) => (
+          <button class="survival-demo__button survival-demo__direction" type="button" data-move={action}>
+            {ACTIONS[action].name}
+          </button>
+        ))}
+      </div>
+      <button class="survival-demo__button" data-stages="full" data-step type="button">Un paso</button>
+      <button class="survival-demo__button survival-demo__button--primary" data-stages="full" data-play type="button">
+        Iniciar
+      </button>
+    </div>
+    <label class="survival-demo__field" data-stages="full">
+      <span>Velocidad: <span data-speed-value>12</span> pasos/s</span>
+      <input class="survival-demo__speed" data-speed type="range" min="1" max="60" value="12" />
+    </label>
+    <div class="survival-demo__world">
+      <div>
+        <canvas
+          class="survival-demo__canvas"
+          width="480"
+          height="480"
+          aria-label="Cuadrícula del organismo, la comida y el veneno"
+          role="img"
+        >
+          Tu navegador no muestra Canvas. Puedes seguir la posición y los sensores en los indicadores.
+        </canvas>
+        <p class="survival-demo__legend">
+          <span><b class="survival-demo__organism" aria-hidden="true">■</b> Organismo</span
+          ><span><b class="survival-demo__food" aria-hidden="true">●</b> Comida</span
+          ><span><b class="survival-demo__poison" aria-hidden="true">×</b> Veneno</span>
+        </p>
+      </div>
+      <div class="survival-demo__readouts">
+        <p class="survival-demo__hint" data-stages="step sensors full" data-metrics></p>
+        <label class="survival-demo__field" data-stages="step sensors full">
+          <span>Energía: <span data-energy>{initialEnergy} / {maxEnergy}</span></span>
+          <meter class="survival-demo__meter" data-meter min="0" max={maxEnergy} low="20" value={initialEnergy}></meter>
+        </label>
+        <p class="survival-demo__status" data-status role="status"></p>
+        <details data-stages="sensors full">
+          <summary>Qué puede percibir</summary>
+          <dl class="survival-demo__sensors">
+            {[
+              'Comida dx',
+              'Comida dy',
+              'Peligro arriba',
+              'Peligro derecha',
+              'Peligro abajo',
+              'Peligro izquierda',
+              'Energía normalizada',
+            ].map((sensor) => (
+              <>
+                <dt>{sensor}</dt>
+                <dd data-sensor>—</dd>
+              </>
+            ))}
+          </dl>
+        </details>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+if (document.querySelector('#survival-world-template')) {
+  await import('@/ui/assets/posts/le-dimos-hambre-a-un-array/register')
+}
+</script>
